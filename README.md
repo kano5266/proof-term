@@ -14,7 +14,15 @@ proof-term shows your PDF in the terminal as real pages, not as characters. It r
 
 ## Install
 
-proof-term builds from source with Rust 1.85 or later:
+With [Homebrew](https://brew.sh), on macOS (Apple silicon) or Linux (x86_64):
+
+```sh
+brew install kano5266/proof/proof-term
+```
+
+Or download a binary from the [latest release](https://github.com/kano5266/proof-term/releases/latest): macOS on Apple silicon, signed and notarized, or Linux on x86_64 with glibc 2.28 or later.
+
+To build from source instead, with Rust 1.85 or later:
 
 ```sh
 git clone https://github.com/kano5266/proof-term
