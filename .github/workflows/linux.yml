@@ -1,0 +1,31 @@
+# The Linux binary of a release, attached to it once the release is published (the macOS one is built and notarized
+# on the maintainer's Mac by release/mac.sh, as signing needs the Developer ID there). Built by release/linux.sh inside
+# manylinux_2_28, as tried by hand, so the binary asks for glibc 2.28 at most. The tag names the version: v0.1 or 0.1.
+name: Linux binary
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: the release's tag
+        required: true
+permissions:
+  contents: write
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name || inputs.tag }}
+      - name: Build in manylinux_2_28
+        run: |
+          TAG="${{ github.event.release.tag_name || inputs.tag }}"
+          docker run --rm -v "$PWD":/src -w /src quay.io/pypa/manylinux_2_28_x86_64 ./release/linux.sh "${TAG#v}"
+      - name: Attach to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${{ github.event.release.tag_name || inputs.tag }}"
+          gh release upload "$TAG" dist/proof-term-*-x86_64-unknown-linux-gnu.tar.gz --clobber

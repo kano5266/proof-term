@@ -1,0 +1,13 @@
+proof-term
+Copyright (c) 2026 Jiali Ma
+
+proof-term is free software: you can redistribute it and/or modify it under the terms of the GNU Affero General
+Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option)
+any later version. See LICENSE.
+
+The name "proof-term" is not covered by the license: it identifies this project, and a version you distribute should
+carry another name unless you have permission.
+
+proof-term uses MuPDF (Artifex Software), under the GNU Affero General Public License version 3, through the mupdf
+crates. It compiles in TeX Live's SyncTeX parser by Jérôme Laurens (synctex/), under its own permissive license,
+at the head of synctex/synctex_parser.c.

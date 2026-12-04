@@ -1,0 +1,22 @@
+[package]
+name = "proof-term"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "A PDF reader for LaTeX in the terminal, with SyncTeX both ways for Neovim and vimtex"
+license = "AGPL-3.0-or-later"
+readme = "README.md"
+
+[dependencies]
+base64 = "0.23.1"
+crossterm = "0.29"
+flate2 = "1.1.11"
+libc = "0.2.191"
+# PDF alone, with the 14 standard fonts: LaTeX embeds its fonts (the default features add JavaScript, XPS, EPUB,
+# HTML, Word output, Tesseract and system fonts, which needs fontconfig on Linux)
+mupdf = { version = "0.8", default-features = false, features = ["base14-fonts"] }
+notify = "9"
+sha2 = "0.11"
+
+[build-dependencies]
+cc = "1.12.0"
